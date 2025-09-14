@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.brolodex.app.ui.dashboard.DashboardFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/contactsFragment"
+        android:name="com.brolodex.app.ui.contacts.ContactsFragment"
+        android:label="Contacts"
+        tools:layout="@layout/fragment_contacts">
+        <action
+            android:id="@+id/action_contactsFragment_to_addEditContactFragment"
+            app:destination="@id/addEditContactFragment" />
+        <action
+            android:id="@+id/action_contactsFragment_to_importContactsFragment"
+            app:destination="@id/importContactsFragment" />
+        <action
+            android:id="@+id/action_contactsFragment_to_contactDetailFragment"
+            app:destination="@id/contactDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/addEditContactFragment"
+        android:name="com.brolodex.app.ui.contacts.AddEditContactFragment"
+        android:label="Add Contact"
+        tools:layout="@layout/fragment_add_edit_contact" />
+
+    <fragment
+        android:id="@+id/importContactsFragment"
+        android:name="com.brolodex.app.ui.contacts.ImportContactsFragment"
+        android:label="Import Contacts"
+        tools:layout="@layout/fragment_import_contacts" />
+
+    <fragment
+        android:id="@+id/contactDetailFragment"
+        android:name="com.brolodex.app.ui.contacts.ContactDetailFragment"
+        android:label="Contact Details"
+        tools:layout="@layout/fragment_contact_detail">
+        <argument
+            android:name="contactId"
+            app:argType="long" />
+    </fragment>
+
+</navigation>
